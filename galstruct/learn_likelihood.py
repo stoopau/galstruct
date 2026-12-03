@@ -52,7 +52,8 @@ _DENSITY_ESTIMATOR = "maf"
 _HIDDEN_FEATURES = 50
 _TRANSFORM_LAYERS = 5
 _TRAINING_BATCH_SIZE = 2**6
-_RMIN = 1.0
+_DISK = [35.0, 3.0, 2.5] #exponential disk. matches mcmc_posterior.py
+_RMIN = 3.0
 _RMAX = 15.0
 _RREF = 8.0
 _FIXED = {}
@@ -137,7 +138,7 @@ def main(
             Rmax=torch.tensor(Rmax),
             Rref=torch.tensor(Rref),
             fixed=fixed,
-            disk=None,
+            disk = _DISK
         )
 
     # prepare for SBI

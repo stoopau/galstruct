@@ -98,7 +98,7 @@ _disk_params = [35.0, 3.0, 2.5]
 
 # default parameter values
 _NUM_DATA = 2000
-_RMIN = 1.0
+_RMIN = 3.0
 _RMAX = 15.0
 _RREF = 8.0
 _NUM_SPIRALS = 4
