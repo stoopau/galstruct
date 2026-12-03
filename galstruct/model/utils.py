@@ -28,25 +28,24 @@ import torch as tt
 import numpy as np
 
 
-def calc_spiral_angle(az, dist, pitch, R0):
+def calc_spiral_angle(*, az, R, pitch, R0):
     """
     Calculate the angle between a line-of-sight and a log spiral.
 
-    Inputs:
-      az :: scalar (radians)
-        Galactocentric azimuth
-      dist :: scalar (kpc)
-        Distance
-      pitch :: scalar (radians)
-        Pitch angle
-      R0 :: scalar (kpc)
-        Solar Galactocentric radius
+    Inputs (keyword-only):
+      az :: Galactocentric azimuth (radians)
+      R :: Galactocentric radius of the source (kpc)
+      pitch :: pitch angle (radians)
+      R0 :: Solar Galactocentric radius (kpc)
 
-    Returns: angle
-      angle :: scalar (radians)
-        The angle between the line-of-sight and the spiral
+    Returns: angle (radians)
+
+    The angle at the source between the directions to the Sun and to the
+    Galactic center is computed with atan2, which is valid on both sides
+    of the tangent point (the previous asin form was not).
     """
-    return pitch + np.pi / 2.0 - tt.asin(R0 * tt.sin(az) / dist)
+    theta_s = tt.atan2(R0 * tt.sin(az), R - R0 * tt.cos(az))
+    return pitch + np.pi / 2.0 - theta_s
 
 
 def calc_sigma2_glat(dist, sigma_arm):

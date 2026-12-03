@@ -231,7 +231,9 @@ class Model:
         """
         glong, glat, vlsr, dist = self.model(az)
 
-        angle = calc_spiral_angle(az, dist, self.pitch, self.R0)
+        R = self.Rref * tt.exp((self.az0 - az) * tt.tan(self.pitch))
+        angle = calc_spiral_angle(az=az, R=R, pitch=self.pitch, R0=self.R0) 
+        
         sigma2_glat = calc_sigma2_glat(dist, self.sigma_arm_height)
         sigma2_glong = calc_sigma2_glong(dist, angle, self.sigma_arm_plane)
         glong = glong + tt.randn_like(glong) * tt.sqrt(sigma2_glong)
