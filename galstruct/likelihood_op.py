@@ -96,9 +96,9 @@ class LogLike(pt.Op):
         loglike = self.loglike_calc(self.data)
         loglike.backward()
 
-        outputs[0][0] = loglike.detach().numpy()
+        outputs[0][0] = np.asarray(loglike.detach().numpy(), dtype=np.float32) 
         for i, param in enumerate(self.loglike_calc.free_params):
-            outputs[i + 1][0] = param.grad.detach().numpy()
+            outputs[i + 1][0] = np.asarray(param.grad.detach().numpy(), dtype=np.float32)
 
     def grad(self, inputs, gradients):
         return [gradients[0] * d for d in self(*inputs)[1:]]

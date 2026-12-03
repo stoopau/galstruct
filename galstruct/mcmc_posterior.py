@@ -270,7 +270,7 @@ def main(
                     a = (np.ones(num) / num * concentration).astype(np.float32)
                     determ[param] = pm.Dirichlet(param, a=a, dims=dims)
                 else:
-                    fixed[param] = np.array([1.0])
+                    fixed[param] = np.array([1.0], dtype=np.float32)
 
             elif priors[param][0] == "uniform":
                 lower = np.array(priors[param][1 : 2 * num + 1 : 2])

@@ -140,3 +140,4 @@ dmypy.json
 *.png
 *.pdf
 galstruct/all_hii_lv.txt
+runs/
