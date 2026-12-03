@@ -59,6 +59,8 @@ _RREF = 8.0
 _FIXED = {}
 _OVERWRITE = False
 
+_DEVICE = "cpu" 
+
 
 def main(
     outfile,
@@ -73,6 +75,7 @@ def main(
     Rref=_RREF,
     fixed=_FIXED,
     overwrite=_OVERWRITE,
+    device=_DEVICE, 
 ):
     """
     Train a neural network on the likelihood function for the spiral
@@ -171,6 +174,7 @@ def main(
     inference = NLE_A(
         prior=prior,
         density_estimator=density_estimator_build_fun,
+        device=device,
     )
 
     # Sample prior
@@ -179,7 +183,7 @@ def main(
 
     # Simulate
     print("Simulating...")
-    x = sim(theta)
+    x = torch.cat([sim(th) for th in theta.split(65536)]) 
     isnan = torch.any(torch.isnan(x), axis=1)
     print(f"Dropping {isnan.sum()} simulations with NaNs")
     x = x[~isnan]
@@ -192,6 +196,7 @@ def main(
         training_batch_size=training_batch_size
     )
     posterior = inference.build_posterior(density_estimator)
+    density_estimator = density_estimator.to("cpu") 
     print()
 
     # Save
@@ -212,6 +217,9 @@ if __name__ == "__main__":
         description="Train Neural Network for Spiral Model Likelihood",
         prog="learn_likelihood.py",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    PARSER.add_argument(
+        "--device", type=str, default=_DEVICE, help="cpu or cuda"
     )
     PARSER.add_argument(
         "outfile", type=str, help="Where the neural network is stored (.pkl extension)"
@@ -354,4 +362,5 @@ if __name__ == "__main__":
         Rref=ARGS["Rref"],
         fixed=FIXED,
         overwrite=ARGS["overwrite"],
+        device=ARGS["device"], 
     )
